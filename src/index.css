@@ -1,0 +1,500 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand: 99 102 241;
+    /* Page background */
+    --page-bg: #000000;
+    --page-spinner: rgba(255,255,255,0.7);
+    --page-spinner-track: rgba(255,255,255,0.2);
+    /* Text colors */
+    --page-text: 255 255 255;
+    --page-text-secondary: 163 163 163;
+    --page-text-muted: 115 115 115;
+    --page-label: 212 212 212;
+    --page-link: 129 140 248;
+    /* Surface colors */
+    --page-card-bg: rgba(255,255,255,0.03);
+    --page-card-border: rgba(255,255,255,0.06);
+    --page-input-bg: rgba(255,255,255,0.04);
+    --page-input-border: rgba(255,255,255,0.1);
+    --page-select-bg: rgba(17,24,39,0.96);
+    --page-select-panel-bg: rgba(17,24,39,0.98);
+    --page-surface: rgba(255,255,255,0.04);
+    --page-surface-hover: rgba(255,255,255,0.08);
+    --page-divider: rgba(255,255,255,0.06);
+    --page-inset: rgba(0,0,0,0.4);
+    /* Semantic colors — dark mode defaults */
+    --page-success: 74 222 128;
+    --page-success-text: 74 222 128;
+    --page-warning: 250 204 21;
+    --page-warning-text: 253 224 71;
+    --page-danger: 248 113 113;
+    --page-danger-text: 248 113 113;
+    --page-info: 192 132 252;
+    --page-info-text: 192 132 252;
+  }
+
+  body {
+    background: var(--page-bg);
+    color: rgb(var(--page-text));
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-brand-500/30;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-700 rounded-full;
+  }
+
+  .theme-light ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300;
+  }
+
+  /* Light theme variable overrides */
+  .theme-light {
+    --page-bg: #ffffff;
+    --page-spinner: rgba(99,102,241,0.8);
+    --page-spinner-track: rgba(99,102,241,0.2);
+    --page-text: 17 24 39;
+    --page-text-secondary: 107 114 128;
+    --page-text-muted: 156 163 175;
+    --page-label: 55 65 81;
+    --page-link: 79 70 229;
+    --page-card-bg: rgba(255,255,255,0.85);
+    --page-card-border: rgb(229,231,235);
+    --page-input-bg: #fff;
+    --page-input-border: rgb(209,213,219);
+    --page-select-bg: #ffffff;
+    --page-select-panel-bg: #ffffff;
+    --page-surface: rgba(0,0,0,0.03);
+    --page-surface-hover: rgba(0,0,0,0.06);
+    --page-divider: rgb(229,231,235);
+    --page-inset: rgba(0,0,0,0.04);
+    --page-success: 22 163 74;
+    --page-success-text: 22 163 74;
+    --page-warning: 202 138 4;
+    --page-warning-text: 161 98 7;
+    --page-danger: 220 38 38;
+    --page-danger-text: 220 38 38;
+    --page-info: 124 58 237;
+    --page-info-text: 124 58 237;
+  }
+
+  .theme-claude {
+    --page-bg: #FAF6F1;
+    --page-spinner: rgba(217,119,87,0.8);
+    --page-spinner-track: rgba(217,119,87,0.2);
+    --page-link: 217 119 87;
+    --page-card-bg: rgba(255,255,255,0.7);
+    --page-card-border: #E8DDD0;
+    --page-select-bg: rgba(255,251,247,0.98);
+    --page-select-panel-bg: rgba(255,251,247,0.99);
+    --page-surface: rgba(61,48,36,0.04);
+    --page-surface-hover: rgba(61,48,36,0.08);
+    --page-divider: #E8DDD0;
+    --page-inset: rgba(61,48,36,0.06);
+  }
+
+  /* Per-dark-theme background overrides */
+  .theme-default { --page-bg: #09090b; }
+  .theme-dark { --page-bg: #030712; }
+  .theme-minimal { --page-bg: #0a0a0a; }
+
+  /* ───────── AI theme (blue, simple, AI-relay-station vibe) ───────── */
+  .theme-ai {
+    --page-bg: #f7faff;
+    --page-spinner: rgba(37,99,235,0.85);
+    --page-spinner-track: rgba(37,99,235,0.18);
+    --page-text: 15 23 42;            /* slate-900 */
+    --page-text-secondary: 71 85 105; /* slate-600 */
+    --page-text-muted: 148 163 184;   /* slate-400 */
+    --page-label: 51 65 85;           /* slate-700 */
+    --page-link: 37 99 235;           /* blue-600 */
+    --page-card-bg: rgba(255,255,255,0.78);
+    --page-card-border: rgba(37,99,235,0.12);
+    --page-input-bg: #ffffff;
+    --page-input-border: rgb(203 213 225); /* slate-300 */
+    --page-surface: rgba(37,99,235,0.05);
+    --page-surface-hover: rgba(37,99,235,0.09);
+    --page-divider: rgba(37,99,235,0.10);
+    --page-inset: rgba(37,99,235,0.04);
+    --page-success: 16 185 129;
+    --page-success-text: 5 150 105;
+    --page-warning: 217 119 6;
+    --page-warning-text: 180 83 9;
+    --page-danger: 220 38 38;
+    --page-danger-text: 220 38 38;
+    --page-info: 37 99 235;
+    --page-info-text: 37 99 235;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--page-card-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--page-card-border);
+    @apply rounded-2xl;
+  }
+
+  .glass-sm {
+    background: var(--page-card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--page-card-border);
+    @apply rounded-xl;
+  }
+
+  /* Modal overlay — opaque card background so content is readable */
+  .modal-overlay .glass,
+  .modal-overlay .glass-sm {
+    background: rgba(20, 20, 28, 0.95);
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-xl bg-brand-600 font-medium text-sm
+           hover:bg-brand-500 active:bg-brand-700
+           transition-all duration-200 ease-out
+           shadow-lg shadow-brand-600/20
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    color: #fff;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 rounded-xl font-medium text-sm
+           transition-all duration-200 ease-out
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    border: 1px solid var(--page-input-border);
+    color: rgb(var(--page-label));
+  }
+  .btn-secondary:hover {
+    background: rgba(var(--page-text), 0.05);
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500/60
+           transition-all duration-200;
+    background: var(--page-input-bg);
+    border: 1px solid var(--page-input-border);
+    color: rgb(var(--page-text));
+  }
+  .input::placeholder {
+    color: rgb(var(--page-text-muted));
+  }
+
+  .input-solid {
+    background: var(--page-select-bg);
+  }
+
+  .select-panel {
+    background: var(--page-select-panel-bg);
+    border: 1px solid var(--page-divider);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    backdrop-filter: none;
+  }
+
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply absolute -inset-0.5 bg-gradient-to-r from-brand-500/20 via-purple-500/20 to-pink-500/20 rounded-2xl opacity-0 transition-opacity duration-500;
+  }
+
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Light theme shared-page color overrides
+   Outside @layer to win specificity over Tailwind utilities.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Map dark-theme text utilities to light-appropriate colors.
+   Uses a data attribute to avoid Tailwind circular-dependency issues. */
+.theme-light {
+  /* Override body defaults scoped to this container */
+  color: rgb(17 24 39);
+}
+
+/* Glass cards get subtle shadow in light mode */
+.theme-light .glass,
+.theme-light .glass-sm {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.theme-light .modal-overlay .glass,
+.theme-light .modal-overlay .glass-sm {
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.theme-light .select-panel {
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+}
+
+.theme-claude .modal-overlay .glass,
+.theme-claude .modal-overlay .glass-sm {
+  background: rgba(250, 246, 241, 0.97);
+}
+
+.theme-claude .select-panel {
+  box-shadow: 0 18px 48px rgba(107, 93, 79, 0.14);
+}
+
+/* Light theme input focus */
+.theme-light .input:focus {
+  border-color: rgb(99 102 241);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* Card glow toned down */
+.theme-light .card-glow::before {
+  background: linear-gradient(to right, rgba(99,102,241,0.06), rgba(168,85,247,0.06), rgba(236,72,153,0.06));
+}
+
+/* ═══════════════════════════════════════════════
+   Claude theme accent overrides
+   ═══════════════════════════════════════════════ */
+.theme-claude .btn-primary {
+  background-color: #D97757;
+  box-shadow: 0 4px 14px rgba(217,119,87,0.15);
+}
+.theme-claude .btn-primary:hover {
+  background-color: #C4613F;
+}
+.theme-claude .btn-primary:active {
+  background-color: #A85232;
+}
+
+.theme-claude .glass,
+.theme-claude .glass-sm {
+  border-color: #E8DDD0;
+}
+
+.theme-claude .input {
+  border-color: #D9C5B2;
+}
+.theme-claude .input:focus {
+  border-color: #D97757;
+  box-shadow: 0 0 0 3px rgba(217,119,87,0.15);
+}
+
+.theme-claude .btn-secondary {
+  border-color: #D9C5B2;
+  color: #6B5D4F;
+}
+.theme-claude .btn-secondary:hover {
+  background-color: rgba(217,119,87,0.05);
+}
+
+/* ═══════════════════════════════════════════════
+   Theme-aware utility classes for surfaces/dividers
+   ═══════════════════════════════════════════════ */
+.surface {
+  background: var(--page-surface);
+}
+.surface-hover:hover {
+  background: var(--page-surface-hover);
+}
+.bg-page-inset {
+  background: var(--page-inset);
+}
+.divide-page > * + * {
+  border-color: var(--page-divider);
+}
+.border-page-divider {
+  border-color: var(--page-divider);
+}
+.bg-page-surface {
+  background: var(--page-surface);
+}
+.bg-page-surface-hover {
+  background: var(--page-surface-hover);
+}
+.hover\:bg-page-surface:hover {
+  background: var(--page-surface);
+}
+.hover\:bg-page-surface-hover:hover {
+  background: var(--page-surface-hover);
+}
+
+/* ═══════════════════════════════════════════════
+   AI theme accent overrides — blue / simple
+   ═══════════════════════════════════════════════ */
+.theme-ai {
+  color: rgb(15 23 42);
+}
+
+.theme-ai .glass,
+.theme-ai .glass-sm {
+  box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 32px -12px rgba(37,99,235,0.10);
+}
+
+.theme-ai .modal-overlay .glass,
+.theme-ai .modal-overlay .glass-sm {
+  background: rgba(255,255,255,0.98);
+}
+
+.theme-ai .btn-primary {
+  background-image: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  background-color: #2563eb;
+  box-shadow: 0 6px 20px -6px rgba(37,99,235,0.45);
+}
+.theme-ai .btn-primary:hover {
+  background-image: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+}
+.theme-ai .btn-primary:active {
+  background-image: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+}
+
+.theme-ai .input {
+  border-color: rgb(203 213 225);
+}
+.theme-ai .input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.theme-ai .btn-secondary {
+  border-color: rgb(203 213 225);
+  color: rgb(51 65 85);
+}
+.theme-ai .btn-secondary:hover {
+  background-color: rgba(37,99,235,0.06);
+  border-color: rgba(37,99,235,0.35);
+}
+
+.theme-ai ::-webkit-scrollbar-thumb {
+  background-color: rgba(37,99,235,0.25);
+}
+.theme-ai ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(37,99,235,0.45);
+}
+
+/* Soft animated glow used by AI theme hero */
+@keyframes ai-pulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, 0) scale(1); }
+  50%      { opacity: 0.85; transform: translate(-50%, 0) scale(1.06); }
+}
+.theme-ai .ai-hero-glow {
+  animation: ai-pulse 9s ease-in-out infinite;
+}
+
+/* ───── Shine sweep button (used on hero CTA) ─────
+   - A diagonal white highlight sweeps left → right on a loop
+   - On hover the sweep speeds up, and the button lifts slightly
+*/
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.0) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.0) 65%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: btn-shine-sweep 3.2s ease-in-out infinite;
+  animation-delay: 0.6s;
+  z-index: 1;
+}
+.btn-shine:hover::before {
+  animation-duration: 1.2s;
+}
+.btn-shine > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes btn-shine-sweep {
+  0%   { transform: translateX(-120%); }
+  60%  { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ───── Arrow nudge — subtle right-left bobbing ─────
+   Plays continuously to draw the eye; speeds up & shifts further on parent hover.
+*/
+@keyframes arrow-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(3px); }
+}
+.arrow-nudge {
+  display: inline-block;
+  animation: arrow-nudge 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+.group:hover .arrow-nudge {
+  animation-duration: 0.7s;
+  transform: translateX(2px);
+}
+
+/* Subtle pulsing glow for primary CTAs */
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 8px 24px -8px rgba(37, 99, 235, 0.45), 0 0 0 0 rgba(37, 99, 235, 0.0); }
+  50%      { box-shadow: 0 12px 32px -8px rgba(37, 99, 235, 0.65), 0 0 0 6px rgba(37, 99, 235, 0.08); }
+}
+.cta-glow {
+  animation: cta-glow 3.6s ease-in-out infinite;
+}
+
+/* ───── Marquee (announcement broadcast) ─────
+   Used on mobile to horizontally scroll long announcements.
+   Two copies of the content sit side-by-side; we translate -50%
+   for a seamless loop.
+*/
+@keyframes marquee-x {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 22s linear infinite;
+  will-change: transform;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+.marquee > .marquee-item {
+  flex-shrink: 0;
+  padding-right: 3rem;
+}
+
+/* Fade masks at edges so text appears/disappears smoothly */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image:         linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Subtle grid background pattern for AI theme */
+.ai-grid-bg {
+  background-image:
+    linear-gradient(rgba(37,99,235,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 75%);
+}
